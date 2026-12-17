@@ -8,6 +8,11 @@ export function Footer() {
         <div>
           <p className="footer-name">{site.name}</p>
           <p className="footer-role">{site.title}</p>
+          <p className="footer-crosslink">
+            <a href={site.architectUrl} target="_blank" rel="noreferrer">
+              {site.architectLabel}
+            </a>
+          </p>
         </div>
         <LinkList links={site.links} className="footer-links" />
       </div>

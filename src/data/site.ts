@@ -97,6 +97,8 @@ export type Site = {
   contact: {
     note: string
   }
+  architectUrl: string
+  architectLabel: string
 }
 
 const name = 'Eddie Otudor'
@@ -265,4 +267,6 @@ export const site: Site = {
   contact: {
     note: 'I am open to research-engineering work on training, evaluation, and reproductions.',
   },
+  architectUrl: 'https://architect.eddieotudor.com',
+  architectLabel: 'Agentic architect work',
 }

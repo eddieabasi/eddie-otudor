@@ -1,6 +1,8 @@
 # Eddie Otudor
 
-A single-page portfolio for Eddie Otudor, an LLM research engineer and PyTorch developer. The site is static. `npm run build` writes a `dist/` folder that GitHub Pages can serve with no Node server.
+A single-page portfolio for Eddie Otudor, an LLM research engineer and PyTorch developer. The site is static. `npm run build` writes a `dist/` folder that Vercel or GitHub Pages can serve with no Node server.
+
+**Live:** [https://eddieotudor.com](https://eddieotudor.com) (`www` redirects there). Hosted on Vercel.
 
 ## Edit the copy
 

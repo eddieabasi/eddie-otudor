@@ -12,6 +12,7 @@ At the top of the file, change the constants for identity and links:
 - `email`
 - `phoneDisplay` (what people see) and `phoneTel` (the `tel:` value, digits only)
 - `github`, `linkedin`, `x` — these are separate handles. GitHub is `eddieabasi`. LinkedIn and X are `realeddiebee`.
+- `share.siteUrl` — the live Pages origin with no trailing slash. WhatsApp, X, LinkedIn, Facebook, and similar apps need this absolute URL for the preview card. Use `https://eddieabasi.github.io` for a user site, or `https://eddieabasi.github.io/<repo>` for a project site.
 
 Below that:
 
@@ -24,7 +25,24 @@ Work cards ship as placeholders. Leave `writeup` as `null` until a note exists �
 
 The fine-tune card is named supervised fine-tuning. Change that title and summary if the method is preference tuning instead.
 
-Do not add papers, employers, scores, token counts, or other measurements that are not real. The browser title in `index.html` repeats the name; change it there too if the name changes.
+Do not add papers, employers, scores, token counts, or other measurements that are not real.
+
+### Link previews (WhatsApp, X, LinkedIn, Facebook)
+
+Sharing metadata is built from `share` in `src/data/site.ts` into `index.html` at build time:
+
+- Open Graph tags for WhatsApp, LinkedIn, Facebook, iMessage, Slack, and Discord
+- Twitter Card tags (`summary_large_image`) for X
+- A 1200×630 image at [`public/og.png`](public/og.png)
+- JSON-LD `Person` markup with the same name, title, and profile links
+
+After you know the live Pages URL, set `share.siteUrl` to that origin, rebuild, and redeploy. Until that URL is correct, crawlers may fetch a missing preview image. After a deploy, refresh caches with:
+
+- [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
+- [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
+- [X Card Validator](https://cards-dev.x.com/validator)
+
+WhatsApp reuses Open Graph; open the link in a chat after Facebook’s debugger has scraped the page if the old card sticks.
 
 ## Run it locally
 

@@ -15,6 +15,11 @@
  *
  * Do not add papers, employers, scores, token counts, or other measurements
  * that are not real.
+ *
+ * Sharing: set `siteUrl` to the live Pages origin with no trailing slash.
+ * WhatsApp, X, LinkedIn, and Facebook need that absolute URL for the
+ * preview image. User site: https://eddieabasi.github.io
+ * Project site: https://eddieabasi.github.io/<repo>
  */
 
 export type LinkKind = 'profile' | 'email' | 'phone'
@@ -50,6 +55,21 @@ export type PracticeTool = {
   use: string
 }
 
+export type ShareMeta = {
+  /** Live origin for Open Graph / Twitter, no trailing slash. */
+  siteUrl: string
+  pageTitle: string
+  description: string
+  /** Path under `public/`, e.g. `/og.png`. */
+  imagePath: string
+  imageWidth: number
+  imageHeight: number
+  imageAlt: string
+  imageType: string
+  /** X / Twitter handle without the @. */
+  xHandle: string
+}
+
 export type Site = {
   name: string
   title: string
@@ -60,6 +80,7 @@ export type Site = {
   github: string
   linkedin: string
   x: string
+  share: ShareMeta
   links: SiteLink[]
   nav: SectionMeta[]
   about: {
@@ -86,18 +107,35 @@ const phoneTel = '+2347063509393'
 const github = 'https://github.com/eddieabasi'
 const linkedin = 'https://linkedin.com/in/realeddiebee'
 const x = 'https://x.com/realeddiebee'
+const xHandle = 'realeddiebee'
+const tagline =
+  'I train and evaluate language models in PyTorch. The work is the training loop, the data that feeds it, and an evaluation that says what it actually measured.'
+const pageTitle = `${name} — LLM Research Engineer`
+const description =
+  'Eddie Otudor is an LLM research engineer and PyTorch developer. He trains and evaluates language models.'
 
 export const site: Site = {
   name,
   title,
-  tagline:
-    'I train and evaluate language models in PyTorch. The work is the training loop, the data that feeds it, and an evaluation that says what it actually measured.',
+  tagline,
   email,
   phoneDisplay,
   phoneHref: `tel:${phoneTel}`,
   github,
   linkedin,
   x,
+  share: {
+    // Change this after GitHub Pages is live if the site sits under a repo path.
+    siteUrl: 'https://eddieabasi.github.io',
+    pageTitle,
+    description,
+    imagePath: '/og.png',
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: `${name} — ${title}`,
+    imageType: 'image/png',
+    xHandle,
+  },
   links: [
     {
       kind: 'profile',

@@ -125,8 +125,8 @@ export const site: Site = {
   linkedin,
   x,
   share: {
-    // Change this after GitHub Pages is live if the site sits under a repo path.
-    siteUrl: 'https://eddieabasi.github.io',
+    // Live production origin (Vercel custom domain).
+    siteUrl: 'https://eddieotudor.com',
     pageTitle,
     description,
     imagePath: '/og.png',
